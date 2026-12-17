@@ -1,0 +1,89 @@
+/* Premier Master Tools - fonts, design tokens (EG Dark by default) and base styles.
+   theme.js rewrites the colour tokens for Graphite, Midnight, Light, high contrast and
+   the Premiere-matched theme, and the size tokens for density, large targets and scale. */
+
+@font-face { font-family: 'EG Tessel'; src: url('../fonts/EGTessel-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'EG Tessel'; src: url('../fonts/EGTessel-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'EG Tessel'; src: url('../fonts/EGTessel-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
+
+:root {
+  /* colour roles (Dark) */
+  --window: #151517; --panel: #1a1a1d; --raised: #242428; --editor: #111113; --field: #111113;
+  --line: #26262a; --border: #35353b; --text: #e6e6ea; --text2: #a0a0aa; --text3: #74747e;
+  --hover: rgba(255,255,255,.059); --pressed: rgba(255,255,255,.102);
+  --info: #5b9dff; --good: #56c28a; --warn: #f0b13c; --bad: #ff6b5e;
+  --shadow: rgba(0,0,0,.667);
+  --accent: #ff7a3d; --accent-hover: #ff8f5c; --on-accent: #17120f; --accent-text: #ff7a3d; --accent-soft: rgba(255,122,61,.16);
+  --selection: #7a3d22; --raised-hover: #303035; --border-hover: #55555c; --track: #3e3e43; --knob: #e6e6ea;
+  --seg: #2f2f33; --scroll: rgba(230,230,234,.18); --scroll-hover: rgba(230,230,234,.34); --tab-active: #262628;
+  --cut: rgba(255,107,94,.30); --cut-line: #ff6b5e; --keep: rgba(86,194,138,.22);
+  --info-soft: rgba(91,157,255,.14); --good-soft: rgba(86,194,138,.14); --warn-soft: rgba(240,177,60,.14); --bad-soft: rgba(255,107,94,.14);
+
+  /* type */
+  --font: 'EG Tessel', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'Cascadia Mono', Consolas, 'SF Mono', Menlo, 'Courier New', monospace;
+  --fs-caption: 11px; --fs-body: 13px; --fs-subtitle: 15px; --fs-title: 20px; --fs-display: 30px;
+  --lh: 1.25;
+
+  /* sizes (4 px grid) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px;
+  --r-ctl: 6px; --r-card: 10px; --r-float: 12px; --r-row: 5px; --r-chip: 11px;
+  --ctl-h: 30px; --row-h: 26px; --nav-h: 34px; --title-h: 42px; --status-h: 27px; --rail-w: 48px;
+  --knob-size: 14px; --focus-w: 1px; --scroll-w: 12px; --icon: 16px;
+
+  /* motion (Windows 11) */
+  --d1: 83ms; --d2: 167ms; --d3: 250ms; --d4: 333ms;
+  --ease-enter: cubic-bezier(0, 0, 0, 1); --ease-move: cubic-bezier(.55, .55, 0, 1); --ease-exit: cubic-bezier(1, 0, 1, 1);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background: var(--window); color: var(--text);
+  font: 400 var(--fs-body)/var(--lh) var(--font);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  user-select: none; -webkit-user-select: none; cursor: default;
+}
+input, textarea, select, button { font: inherit; color: inherit; }
+button { cursor: default; }
+a { color: var(--accent-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, p { margin: 0; }
+kbd {
+  font: 400 var(--fs-caption)/1 var(--font); color: var(--text2);
+  border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; background: var(--raised);
+  white-space: nowrap;
+}
+::selection { background: var(--selection); color: var(--text); }
+
+/* scroll bars: thin, no arrows, wider on hover */
+::-webkit-scrollbar { width: var(--scroll-w); height: var(--scroll-w); background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 6px; border: 3px solid transparent; background-clip: padding-box; min-height: 28px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); border-width: 2px; background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* keyboard focus only */
+:focus { outline: none; }
+:focus-visible { outline: var(--focus-w) solid var(--accent); outline-offset: 1px; }
+.strong-focus :focus-visible { outline-width: 3px; outline-offset: 1px; }
+
+[hidden] { display: none !important; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* type roles */
+.t-caption { font-size: var(--fs-caption); }
+.t-strong { font-weight: 600; }
+.t-subtitle { font-size: var(--fs-subtitle); font-weight: 600; }
+.t-title { font-size: var(--fs-title); font-weight: 600; line-height: 1.2; }
+.t-display { font-size: var(--fs-display); font-weight: 600; line-height: 1.15; }
+.dim { color: var(--text2); }
+.dimmer { color: var(--text3); }
+.mono { font-family: var(--mono); }
+.num { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d1: 0ms; --d2: 0ms; --d3: 0ms; --d4: 0ms; }
+}
+.less-motion { --d1: 0ms; --d2: 0ms; --d3: 0ms; --d4: 0ms; }
+.less-motion *, .less-motion *::before, .less-motion *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }

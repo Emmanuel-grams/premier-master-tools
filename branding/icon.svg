@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Premier Master Tools</title>
+  <rect width="512" height="512" rx="116" fill="#17120f"/>
+  <rect x="5" y="5" width="502" height="502" rx="111" fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width="10"/>
+  <path d="M112 388V124H178L256 246L334 124H400V388H340V232L256 356L172 232V388Z" fill="#ff7a3d"/>
+  <path d="M112 388L178 124M400 388L334 124M172 232L256 246L340 232" fill="none" stroke="#17120f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

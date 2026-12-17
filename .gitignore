@@ -1,0 +1,15 @@
+# build output
+dist/
+installer/build/
+
+# local tools and editors
+.claude/
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# system files
+Thumbs.db
+desktop.ini
+.DS_Store
